@@ -1,0 +1,13 @@
+# 複製本檔為 paths.yaml，再填入自己的路徑。paths.yaml 不會進版本庫。
+
+# 第一年程式所在的倉庫（內含 methods/NTSC）
+oral_code: ""
+
+# 第一年前處理與 fact 檔的輸出資料夾
+first_year_outputs: ""
+
+# 資料切分檔的資料夾（nl_train.txt、nl_val.txt）
+splits: ""
+
+# embeddinggemma-biomed 模型資料夾
+text_model: ""

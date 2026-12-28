@@ -1,0 +1,10 @@
+# 複製本檔為 paths.yaml，再填入自己的路徑。paths.yaml 不會進版本庫。
+
+# ICEWS14s 資料夾（stat.txt、train.txt、valid.txt、test.txt）
+icews14: ""
+
+# RAPTOR 原始碼資料夾
+raptor_code: ""
+
+# 在乾淨歷史上訓練的模型資料夾（P9 對照組）
+clean_models: ""

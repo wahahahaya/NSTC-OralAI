@@ -1,0 +1,7 @@
+# 複製本檔為 paths.yaml，再填入自己的路徑。paths.yaml 不會進版本庫。
+
+# 影像特徵檔（.npz）；沒有原始資料時，用 tools/make_synthetic_features.py 產生
+features: ""
+
+# 只有 tools/extract_features.py 需要
+first_year_outputs: ""

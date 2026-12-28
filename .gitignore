@@ -7,6 +7,10 @@
 *.mhd
 *.nrrd
 
+# 計畫書的圖與圖表索引：不放在 GitHub
+/docs/figures/
+/docs/figures_tables.md
+
 # 原始資料與原始影像資料夾
 /data/
 raw/
@@ -49,7 +53,19 @@ outputs/
 checkpoints/
 runs/
 wandb/
-logs/
+# 執行輸出不公開；只留開發紀錄
+**/logs/*
+!**/logs/development_log.md
+# 結果表與結果檔：不放在 GitHub，請看計畫書
+/experiments/*/results/
+/experiments/*/results.json
+/experiments/*/results.md
+# 逐位病人或逐張影像的中間結果
+folds/
+folds_debug/
+heat/
+eval/
+runs_debug/
 
 # ===== 金鑰與設定 =====
 .env
@@ -59,6 +75,12 @@ logs/
 *.key
 credentials*.json
 secrets/
+# 每個實驗自己的路徑設定（只公開 paths.example.yaml）
+**/configs/paths.yaml
+
+# ===== 授權未定的他人程式 =====
+experiments/04_reliability_search/core/algorithms/a2c.py
+experiments/04_reliability_search/core/models/agent.py
 
 # ===== 程式暫存 =====
 __pycache__/
