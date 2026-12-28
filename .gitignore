@@ -1,0 +1,78 @@
+# ===== 病人資料與影像：一律不進版本庫 =====
+*.dcm
+*.dicom
+*.nii
+*.nii.gz
+*.mha
+*.mhd
+*.nrrd
+
+# 原始資料與原始影像資料夾
+/data/
+raw/
+raw_data/
+raw_images/
+images_raw/
+dicom/
+dpr/
+DPR/
+panoramic/
+masks/
+crops/
+patches/
+
+# 病歷與對照表
+emr/
+records/
+patient_*
+*_id_map.*
+
+# 教科書原文
+textbook/
+textbooks/
+*.epub
+
+# ===== 特徵、模型與實驗輸出 =====
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.parquet
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+outputs/
+checkpoints/
+runs/
+wandb/
+logs/
+
+# ===== 金鑰與設定 =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets/
+
+# ===== 程式暫存 =====
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.vscode/
+.idea/
+
+# ===== 作業系統與 Office 暫存 =====
+~$*
+*.tmp
+*.bak
+Thumbs.db
+desktop.ini
+.DS_Store
