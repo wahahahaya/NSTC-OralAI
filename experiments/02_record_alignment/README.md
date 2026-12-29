@@ -23,3 +23,22 @@ python heat_export.py && python gk_heat.py    # 圖 11 的熱圖數值
 ```
 
 `heat_export.py` 只為圖 11 的那一位病人而寫，牙位寫死在程式中，不能直接用在其他病人。
+
+## 測試
+
+```bash
+python -m pytest tests -q            # 約 5 秒；不需要 GPU、資料集或 configs/paths.yaml
+python validate_weight_order.py      # 核對 F(w⊙z) 的相似度公式
+```
+
+全部使用固定種子的假資料。未公開的第二年程式以 `tests/stand_in.py` 的簡化版本代替。
+
+| 檔案 | 檢查什麼 |
+|:--|:--|
+| `test_cosines.py` | F(w⊙z) 的相似度等於逐句照定義計算；w＝1 時等於只有投影；w 乘上任意正數結果不變 |
+| `test_run_fold.py` | 測試病人不參與訓練與選擇設定；先固定投影再訓練權重；只在同年齡層的訓練病人之間打亂病歷 |
+| `test_summarize.py` | AUROC、95% 區間與打亂病歷的 p 值，等於另外計算的答案 |
+| `test_gk_heat.py` | 新舊熱圖的相關、重疊與名次；投影矩陣不同時停止 |
+| `test_paths.py` | 路徑設定的錯誤訊息 |
+
+**沒有涵蓋：** 真正的訓練、F(z)⊙g_k 的熱圖公式與牙位計算（都在未公開的程式中），以及只為一位病人而寫的 `heat_export.py`。

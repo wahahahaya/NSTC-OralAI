@@ -7,6 +7,7 @@ J = [("caries","shuffled",0)] + [(f,"shuffled",s) for s in (1,2,3,4) for f in F]
 GPUS = (2, 3); live, tries = [], {}
 done = lambda j: (H/"runs"/f"no-{j[0]}_{j[1]}_seed{j[2]}"/"metrics.json").exists()
 def free(g): return int(subprocess.check_output(["nvidia-smi","-i",str(g),"--query-gpu=memory.free","--format=csv,noheader,nounits"]))
+(H/"runs").mkdir(exist_ok=True)                                  # added 2026-12-29: a fresh copy has no runs/
 t0 = time.time()
 while True:
     for p in [p for p in live if p[0].poll() is not None]:

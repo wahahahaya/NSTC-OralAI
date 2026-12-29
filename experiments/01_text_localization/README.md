@@ -24,3 +24,20 @@ python per_fact.py                                                # 根管充填
 ```
 
 `summarize.py` 保留當天執行的原始版本，由當天的執行紀錄可算出完全相同的區間。公開版 `batch.py` 少一個條件，重新訓練後需先刪去 `summarize.py` 中的 `names` 才能執行；抽樣順序改變，區間會有些微差異。
+
+## 測試
+
+```bash
+python -m pytest tests -q        # 約 5 秒；不需要 GPU、私人資料或 configs/paths.yaml
+```
+
+全部使用固定種子的假資料。未公開的第一年程式以 `tests/stand_in.py` 的簡化版本代替。
+
+| 檔案 | 檢查什麼 |
+|:--|:--|
+| `test_summarize.py` | 病人重抽與逐次展開病人的算法相同；比較以同一張影像配對；固定差值與正負號翻轉檢定符合已知答案；每種徵象都列出 |
+| `test_fast.py` | 只算部分區塊的寫法，等於全部區塊都算的寫法（損失、梯度、區塊 AUROC） |
+| `test_queue.py` | 已完成的略過、失敗的試兩次；執行清單與診斷分組符合規格 |
+| `test_paths_common.py` | 路徑設定的錯誤訊息；拒絕讀取測試集 |
+
+**沒有涵蓋：** 模型訓練、文字編碼、描述的隨機置換（`derangement`）、最熱 5% 命中率的計算，以及 `fast.py` 與原始程式的比較。這些需要未公開的程式、影像特徵或 GPU；最後一項由 `bench2.py`、`check_old.py` 檢查。

@@ -61,3 +61,66 @@ Fix: 重新執行 batch.py，已完成的執行自動略過
 
 ### Next Action
 第一年由牙醫師逐一確認描述與徵象的對應，再以同一規則重跑全部徵象。
+
+## 2026-12-29 12:23–12:46 - 單元 03：可直接執行的測試
+
+> 本筆紀錄當天寫成。
+
+### Goal
+讓沒有私人資料的人也能檢查統計與排隊程式。
+
+### Current Unit
+```text
+03-tests
+```
+
+### Files Changed
+```text
+新增 tests/、specs/03-tests/
+修改 README.md（測試一節）、requirements.txt（加入 pytest）
+公開的實驗程式沒有更動
+```
+
+### Operations
+```text
+- 以假的逐張影像分數執行整支 summarize.py，與另外計算的答案比較
+- 以替代模組測試 fast.py、run_one.py、batch.py
+- 在暫存複本中故意改錯 13 處，確認測試會失敗
+```
+
+### Reasoning
+報告的數字來自目前的程式，因此只加測試，不改程式。
+
+### Commands Run
+```bash
+python -m pytest tests -q
+```
+
+### Result
+```text
+27 passed, 1 xfailed in 4.96s
+環境：Python 3.10.20，套件版本同 requirements.txt，只用 CPU
+故意改錯的 13 處中 12 處被測出；另一處改寫在數學上相同，本來就不會失敗
+```
+
+### Errors
+```text
+Error: 全新下載後執行 batch.py，會因沒有 runs/ 資料夾而停止
+Cause: 程式開啟 runs/stderr.txt 之前沒有先建立資料夾
+Fix: 未修改程式；測試標為預期失敗，README 註明先執行 mkdir runs
+```
+
+### Observations
+- 佇列中另有一個齲齒、隨機置換、種子 0 的執行；`summarize.py` 的種子 0 一律讀第一次預試的輸出，不讀這一個。
+- 測試不能重現計畫書的數字，也沒有與原始 trainer 比較。
+
+### Next Action
+由使用者決定是否讓 batch.py 自動建立 runs/。
+
+## 2026-12-29 12:46 - 補上缺少的輸出資料夾
+
+### Operations
+```text
+- batch.py 開始時自動建立 runs/；計算沒有更動，也不影響已報告的數字
+- 對應的測試由「預期失敗」改為一般測試，已通過
+```

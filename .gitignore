@@ -60,6 +60,8 @@ wandb/
 /experiments/*/results/
 /experiments/*/results.json
 /experiments/*/results.md
+/experiments/*/results_*.json
+/experiments/*/results_*.md
 # 逐位病人或逐張影像的中間結果
 folds/
 folds_debug/
@@ -84,6 +86,7 @@ experiments/04_reliability_search/core/models/agent.py
 
 # ===== 程式暫存 =====
 __pycache__/
+.pytest_cache/
 *.py[cod]
 .ipynb_checkpoints/
 .venv/

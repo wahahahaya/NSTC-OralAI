@@ -6,3 +6,4 @@ scipy==1.15.3
 scikit-learn==1.7.2
 pyyaml==6.0.3
 transformers==5.20.2
+pytest==9.2.0          # 只有執行測試時需要，2026-12-29 加入

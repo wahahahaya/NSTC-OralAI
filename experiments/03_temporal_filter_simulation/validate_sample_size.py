@@ -1,6 +1,7 @@
 """Planning only: smallest AUC gain of M3 over M2 found with 80% power (paired DeLong, two-sided 5%).
 Assumptions, not data: binormal scores, AUC of M2 = 0.70, correlation of the two scores 0.6 or 0.8."""
 import json, sys
+from pathlib import Path
 import numpy as np
 from scipy.stats import norm
 
@@ -31,6 +32,7 @@ def power(events, ratio, base, gain, rho, sims=2000, seed=0):
     return float((np.abs(delong_z(x1, y1, x2, y2)) > 1.96).mean())
 
 
+Path("outputs").mkdir(exist_ok=True)                    # added 2026-12-29: a fresh copy has no outputs/
 out = []
 for rho in (0.6, 0.8):
     for events in (50, 75, 100, 150, 200):
