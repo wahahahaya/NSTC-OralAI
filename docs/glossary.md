@@ -19,7 +19,7 @@
 
 | 中文 | 英文 | 白話解釋 | 節次 |
 |:--|:--|:--|:--|
-| 環口全景 X 光片 | dental panoramic radiograph (DPR) | 一次拍下全口牙齒、上下顎骨與顳顎關節的 X 光片。 | 前言、1.1 |
+| 齒顎全景X光攝影 | dental panoramic radiograph (DPR) | 一次拍下全口牙齒、上下顎骨與顳顎關節的 X 光片。 | 前言、1.1 |
 | 影像表現（finding） | radiographic finding | 在影像上看得到、叫得出名稱的表現，例如齲齒或根尖透射影。 | 前言、2.3 |
 | 齲齒 | dental caries | 俗稱蛀牙，影像上通常是牙齒上較暗的區域。 | 1.2、2.3 |
 | 根尖透射影 | periapical radiolucency | 牙根尖端附近較暗的區域，可能是病灶，也可能是正常構造重疊。 | 前言、1.1 |
